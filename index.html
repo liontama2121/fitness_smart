@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fitness Studio | Entrenamiento híbrido y preparación Hyrox en Fontibón, Bogotá</title>
+  <meta name="description" content="Entrenamiento híbrido semipersonalizado en Fontibón, Bogotá: fuerza, resistencia, running y preparación Hyrox. Grupos de máximo 14 personas, coach con 17 años de experiencia. Tu primera clase es gratis.">
+  <meta name="theme-color" content="#0B0B0C">
+  <meta name="color-scheme" content="dark">
+
+  <!-- [PENDIENTE: dominio] reemplazar PENDIENTE-DOMINIO en esta cabecera, robots.txt y sitemap.xml -->
+  <link rel="canonical" href="https://PENDIENTE-DOMINIO/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:site_name" content="Fitness Studio">
+  <meta property="og:title" content="Fitness Studio | Sube de nivel">
+  <meta property="og:description" content="Entrenamiento híbrido semipersonalizado en Fontibón, Bogotá. Tu primera clase es gratis.">
+  <meta property="og:url" content="https://PENDIENTE-DOMINIO/">
+  <meta property="og:image" content="https://PENDIENTE-DOMINIO/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+
+  <link rel="preload" href="assets/fonts/press-start-2p-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/pixelify-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/vendor/nes-core.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="modulepreload" href="js/vendor/anime.esm.min.js">
+
+  <script>
+    // Prepara la intro del hero solo si hay movimiento permitido. Si el JS falla, la página se muestra igual a los 6 s.
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        d.classList.add('intro');
+        setTimeout(function () { d.classList.remove('intro'); }, 6000);
+      }
+    })();
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ExerciseGym",
+    "name": "Fitness Studio",
+    "description": "Estudio de entrenamiento híbrido semipersonalizado: fuerza, resistencia, running, preparación para competencias y Hyrox.",
+    "foundingDate": "2016",
+    "telephone": "+57 311 271 7480",
+    "image": "https://PENDIENTE-DOMINIO/assets/img/og-image.jpg",
+    "url": "https://PENDIENTE-DOMINIO/",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Cra. 110 # 18B-19, Belén",
+      "addressLocality": "Fontibón, Bogotá",
+      "addressRegion": "Bogotá D.C.",
+      "addressCountry": "CO"
+    },
+    "sameAs": ["https://instagram.com/fitness.studio_"],
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "05:00", "closes": "09:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "16:00", "closes": "20:00" }
+    ],
+    "priceRange": "COP 35.000 - 170.000"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+
+  <!-- Fondo vivo: gimnasio en pixel art (js/gym-scene.js) -->
+  <canvas class="gym-bg" aria-hidden="true" data-gym></canvas>
+
+  <!-- ============ MENÚ ============ -->
+  <header class="nav" id="nav">
+    <div class="nav__bar wrap">
+      <a class="nav__logo" href="#inicio" aria-label="Fitness Studio, ir al inicio">
+        <img src="assets/img/logo-hueso.svg" alt="" width="1600" height="833">
+      </a>
+      <nav class="nav__menu" id="menu" aria-label="Principal">
+        <ul>
+          <li><a href="#planes">Planes</a></li>
+          <li><a href="#entrenamiento">Cómo entrenamos</a></li>
+          <li><a href="#historia">Historia</a></li>
+          <li><a href="#coach">Coach</a></li>
+          <li><a href="#ubicacion">Ubicación</a></li>
+        </ul>
+        <a class="nes-btn is-warning btn btn--sm nav__cta" data-wa="cortesia" href="#cortesia">Clase gratis</a>
+      </nav>
+      <p class="nav__score" aria-hidden="true"><span>Score</span> <span data-score>000000</span></p>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+        <svg class="i" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#menu"/></svg>
+      </button>
+    </div>
+    <div class="nav__progress" aria-hidden="true"><span data-nav-progress></span></div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio" data-section="inicio" aria-labelledby="hero-title">
+      <div class="hero__grid wrap">
+        <div class="hero__copy">
+          <img class="hero__logo" data-intro="logo" src="assets/img/logo-hueso.svg" alt="Fitness Studio" width="1600" height="833" fetchpriority="high">
+          <p class="hero__coin" aria-hidden="true">INSERT COIN</p>
+          <h1 class="hero__title display" id="hero-title" data-intro="title">Sube de nivel.</h1>
+          <p class="hero__sub" data-intro="sub">Entrenamiento híbrido semipersonalizado en Fontibón: fuerza, resistencia y running, con acompañamiento profesional desde 2016.</p>
+          <div class="hero__ctas" data-intro="ctas">
+            <a class="nes-btn is-warning btn btn--lg" data-wa="cortesia" href="#cortesia">
+              Agenda tu clase gratis
+              <svg class="i" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#arrow"/></svg>
+            </a>
+            <a class="link-arrow" href="#planes">Ver planes <svg class="i" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#arrow"/></svg></a>
+          </div>
+        </div>
+        <!-- [PENDIENTE: foto o video del hero] Mientras llega: atleta animado sobre el disco dorado. -->
+        <div class="hero__stage">
+<div class="lift-wrap">
+            <canvas class="lift" width="132" height="124" aria-hidden="true" data-hero-athlete></canvas>
+            <div class="nes-balloon from-left lift__balloon" aria-hidden="true" data-balloon><p>¡Vamos!</p></div>
+            <canvas class="coach-sprite" width="212" height="124" aria-hidden="true" data-coach></canvas>
+            <div class="nes-balloon from-right coach__balloon" aria-hidden="true" data-coach-balloon><p>¡Así se hace!</p></div>
+          </div>
+
+          <!-- Panel arcade: palanca + botones que controlan al atleta -->
+          <div class="deck" role="group" aria-label="Controles del atleta">
+            <div class="deck__score" aria-live="polite"><span class="deck__score-l">Reps</span> <span class="deck__score-n" data-reps>000</span></div>
+            <div class="deck__who" role="group" aria-label="Elige quién levanta">
+              <button type="button" class="who is-on" aria-pressed="true" data-gender="m">Hombre</button>
+              <button type="button" class="who" aria-pressed="false" data-gender="f">Mujer</button>
+            </div>
+            <div class="joy">
+              <span class="joy__base" aria-hidden="true"></span>
+              <span class="joy__shaft" aria-hidden="true" data-joy-shaft></span>
+              <span class="joy__ball-wrap"><button class="joy__ball" type="button" data-joy
+                aria-label="Palanca: arrástrala o usa las flechas para mover al atleta"></button></span>
+            </div>
+            <div class="deck__btns">
+              <button class="arcade arcade--a" type="button" data-lift>
+                <span class="arcade__btn" aria-hidden="true"><span class="arcade__cap">A</span></span>
+                <span class="arcade__label">Levantar</span>
+              </button>
+              <a class="arcade arcade--b" data-wa="cortesia" href="#cortesia">
+                <span class="arcade__btn" aria-hidden="true"><span class="arcade__cap">B</span></span>
+                <span class="arcade__label">Clase gratis</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <ul class="stats wrap" data-intro="stats" aria-label="Fitness Studio en cifras">
+        <li><span class="stats__n" data-count="10">10</span><span class="stats__l">años formando atletas</span></li>
+        <li><span class="stats__n" data-count="17">17</span><span class="stats__l">años de experiencia del coach</span></li>
+        <li><span class="stats__n"><small>máx.</small> <span data-count="14">14</span></span><span class="stats__l">personas por clase</span></li>
+      </ul>
+    </section>
+
+    <!-- ============ PLANES ============ -->
+    <section class="planes section section--alt" id="planes" data-section="planes" aria-labelledby="planes-title">
+      <div class="wrap">
+        <h2 class="display h2" id="planes-title" data-split>Elige tu nivel</h2>
+        <a class="first-time" href="#cortesia">
+          <svg class="i" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#star"/></svg>
+          <span>¿Primera vez? <strong>Tu primera clase es gratis.</strong></span>
+          <svg class="i" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#arrow"/></svg>
+        </a>
+
+        <ul class="plans" data-stagger>
+          <li class="plan nes-container is-dark">
+            <p class="plan__lvl label">Nivel 1</p>
+            <h3 class="plan__name display">Basic</h3>
+            <p class="plan__freq">2 días a la semana</p>
+            <p class="plan__inc">8 clases al mes</p>
+            <progress class="nes-progress is-warning" value="25" max="100" aria-label="Nivel 1 de 4" data-xp></progress>
+            <p class="plan__price"><span class="plan__num" data-price="100000">$100.000</span> <span class="plan__per">al mes</span></p>
+            <a class="nes-btn is-warning btn" data-wa="plan" data-plan="Basic" data-dias="2" href="#ubicacion">Elegir Basic</a>
+          </li>
+          <li class="plan nes-container is-dark">
+            <p class="plan__lvl label">Nivel 2</p>
+            <h3 class="plan__name display">Standard</h3>
+            <p class="plan__freq">3 días a la semana</p>
+            <p class="plan__inc">12 clases al mes</p>
+            <progress class="nes-progress is-warning" value="50" max="100" aria-label="Nivel 2 de 4" data-xp></progress>
+            <p class="plan__price"><span class="plan__num" data-price="120000">$120.000</span> <span class="plan__per">al mes</span></p>
+            <a class="nes-btn is-warning btn" data-wa="plan" data-plan="Standard" data-dias="3" href="#ubicacion">Elegir Standard</a>
+          </li>
+          <li class="plan nes-container is-dark">
+            <p class="plan__lvl label">Nivel 3</p>
+            <h3 class="plan__name display">Pro</h3>
+            <p class="plan__freq">4 días a la semana</p>
+            <p class="plan__inc">16 clases al mes</p>
+            <progress class="nes-progress is-warning" value="75" max="100" aria-label="Nivel 3 de 4" data-xp></progress>
+            <p class="plan__price"><span class="plan__num" data-price="140000">$140.000</span> <span class="plan__per">al mes</span></p>
+            <a class="nes-btn is-warning btn" data-wa="plan" data-plan="Pro" data-dias="4" href="#ubicacion">Elegir Pro</a>
+          </li>
+          <li class="plan nes-container is-dark">
+            <p class="plan__lvl label">Nivel 4</p>
+            <h3 class="plan__name display">Premium</h3>
+            <p class="plan__freq">5 días a la semana</p>
+            <p class="plan__inc">20 clases al mes</p>
+            <progress class="nes-progress is-warning" value="100" max="100" aria-label="Nivel 4 de 4" data-xp></progress>
+            <p class="plan__price"><span class="plan__num" data-price="170000">$170.000</span> <span class="plan__per">al mes</span></p>
+            <a class="nes-btn is-warning btn" data-wa="plan" data-plan="Premium" data-dias="5" href="#ubicacion">Elegir Premium</a>
+          </li>
+        </ul>
+
+        <div class="single">
+          <p><span class="label single__tag">Single · 1 crédito</span> Sesión única por <strong>$35.000</strong></p>
+          <a class="link-arrow" data-wa="single" href="#ubicacion">Pedir sesión única <svg class="i" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CÓMO ENTRENAMOS ============ -->
+    <section class="partida section" id="entrenamiento" data-section="entrenamiento" aria-labelledby="partida-title">
+      <div class="wrap">
+        <h2 class="display h2" id="partida-title" data-split>Así es una clase</h2>
+        <p class="lead">De 60 a 90 minutos, en grupos pequeños y con el coach a tu lado.</p>
+
+        <div class="clase" data-clase>
+          <div class="clase__screen nes-container is-dark">
+            <div class="clase__stage">
+              <canvas class="clase__athlete" width="132" height="124" aria-hidden="true" data-clase-athlete></canvas>
+              <canvas class="coach-sprite" width="212" height="124" aria-hidden="true" data-clase-coach></canvas>
+              <div class="nes-balloon from-right clase__balloon" aria-hidden="true" data-clase-balloon><p>¡A calentar!</p></div>
+            </div>
+            <div class="clase__hud">
+              <p class="label" data-clase-phase>Paso 1 de 4</p>
+              <progress class="nes-progress is-warning" value="0" max="100" aria-hidden="true" data-clase-progress></progress>
+            </div>
+          </div>
+          <ol class="clase__steps">
+            <li><button type="button" class="clase__step is-on" aria-current="step" data-clase-step>
+              <span class="clase__n" aria-hidden="true">1</span>
+              <span><span class="clase__t">Calentamiento y activación</span><span class="clase__d">Preparamos el cuerpo.</span></span>
+            </button></li>
+            <li><button type="button" class="clase__step" data-clase-step>
+              <span class="clase__n" aria-hidden="true">2</span>
+              <span><span class="clase__t">Entrenamiento principal</span><span class="clase__d">Fuerza, resistencia, acondicionamiento cardiovascular y movimientos funcionales, según la planificación del día.</span></span>
+            </button></li>
+            <li><button type="button" class="clase__step" data-clase-step>
+              <span class="clase__n" aria-hidden="true">3</span>
+              <span><span class="clase__t">Guía del coach</span><span class="clase__d">Durante toda la sesión supervisa la técnica, corrige movimientos y adapta cargas e intensidades al nivel de cada persona.</span></span>
+            </button></li>
+            <li><button type="button" class="clase__step" data-clase-step>
+              <span class="clase__n" aria-hidden="true">4</span>
+              <span><span class="clase__t">Vuelta a la calma</span><span class="clase__d">Recuperación.</span></span>
+            </button></li>
+          </ol>
+        </div>
+
+        <div class="partida__facts">
+          <p class="fact"><span class="fact__n"><span data-count="60">60</span>-<span data-count="90">90</span></span><span class="fact__l">minutos por sesión</span></p>
+          <p class="fact"><span class="fact__n" data-count="14">14</span><span class="fact__l">personas máximo por grupo</span></p>
+        </div>
+        <p class="closing" data-words>Entrenamos juntos, pero cada persona avanza a su propio ritmo y construye su propio proceso.</p>
+      </div>
+    </section>
+
+    <!-- ============ PROGRESO ============ -->
+    <section class="progreso section section--alt" id="progreso" data-section="progreso" aria-labelledby="progreso-title">
+      <div class="wrap progreso__grid">
+        <div>
+          <h2 class="display h2" id="progreso-title" data-split>Tu progreso, medido</h2>
+          <ul class="checklist" data-stagger>
+            <li><svg class="i" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#scale"/></svg><div><h3>Valoración inicial</h3><p>Medimos tu condición física y tu composición corporal con bioimpedancia: tu punto de partida.</p></div></li>
+            <li><svg class="i" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#chart"/></svg><div><h3>Seguimiento</h3><p>Rendimiento, adaptación a las cargas, técnica y evolución.</p></div></li>
+            <li><svg class="i" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#phone"/></svg><div><h3>App Elevva</h3><p>Consultas tus estadísticas, ves tus avances y llevas el registro de tu progreso.</p></div></li>
+            <li><svg class="i" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#trophy"/></svg><div><h3>Valoraciones periódicas</h3><p>Para reconocer tus logros y ajustar el plan.</p></div></li>
+          </ul>
+        </div>
+        <div class="stat-panel nes-container is-dark with-title">
+          <p class="title">Ejemplo ilustrativo</p>
+          <p class="stat-panel__who">Así se ve tu avance</p>
+          <ul class="stat-bars">
+            <li><span class="label">Fuerza</span><progress class="nes-progress is-warning" value="72" max="100" data-xp></progress></li>
+            <li><span class="label">Resistencia</span><progress class="nes-progress is-warning" value="58" max="100" data-xp></progress></li>
+            <li><span class="label">Movilidad</span><progress class="nes-progress is-warning" value="44" max="100" data-xp></progress></li>
+          </ul>
+          <p class="stat-panel__note">Los valores de este panel son de ejemplo, no de una persona real.</p>
+        </div>
+      </div>
+      <blockquote class="big-quote big-quote--sm wrap">
+        <p data-words>Lo que se mide se puede evaluar, lo que se evalúa se puede mejorar y cada avance merece ser reconocido.</p>
+      </blockquote>
+    </section>
+
+    <!-- ============ PROGRAMA HÍBRIDO ============ -->
+    <section class="hibrido section" id="hibrido" data-section="hibrido" aria-labelledby="hibrido-title">
+      <div class="wrap">
+        <h2 class="display h2" id="hibrido-title" data-split>Programa Híbrido</h2>
+        <div class="bento" data-stagger>
+          <article class="nes-container is-dark bento__cell bento__what">
+            <h3 class="h3">Qué es</h3>
+            <p>Combina fuerza, resistencia cardiovascular y ejercicios funcionales en un mismo programa. Buscamos personas más fuertes, ágiles y resistentes. No entrenamos una sola capacidad: trabajamos el cuerpo completo.</p>
+            <p class="bento__inc">Incluye fuerza, resistencia, running, preparación para competencias y preparación Hyrox.</p>
+          </article>
+          <article class="nes-container is-dark bento__cell bento__freq">
+            <h3 class="h3">Frecuencia</h3>
+            <p class="bento__big"><span class="bento__num">3-5</span> veces por semana</p>
+            <p class="bento__big"><span class="bento__num">60-90</span> minutos por sesión</p>
+          </article>
+          <article class="nes-container is-dark bento__cell bento__who">
+            <h3 class="h3">Para quién</h3>
+            <p>Para todos los niveles, de principiante a avanzado, y todas las edades, de adolescentes a personas mayores. Para quien quiere mejorar su condición física, su rendimiento y su composición corporal.</p>
+          </article>
+          <article class="nes-container is-dark bento__cell bento__skills">
+            <h3 class="h3">Lo que desarrollas</h3>
+            <ul class="chips">
+              <li>Fuerza muscular</li><li>Resistencia cardiovascular</li><li>Potencia</li><li>Velocidad</li><li>Agilidad</li><li>Coordinación</li><li>Acondicionamiento general</li>
+            </ul>
+            <p class="muted">Con ejercicios con peso, movimientos funcionales, running y estaciones de trabajo.</p>
+          </article>
+          <article class="nes-container is-dark bento__cell bento__diff">
+            <svg class="i i--lg" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#trophy"/></svg>
+            <h3 class="h3">Lo que nos diferencia</h3>
+            <p>Experiencia real en entrenamiento y competencia híbrida. Desarrollamos atletas que representan al estudio en competencias nacionales y han conseguido clasificaciones a campeonatos mundiales.</p>
+            <p>Aquí entrenan tanto quienes buscan bienestar y superación personal como quienes tienen objetivos de alto rendimiento.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SALÓN DE LA FAMA ============ -->
+    <!-- [PENDIENTE: el cliente no llenó la tabla de competencias ni envió fotos]
+         Para activar: agregar <li> con <button data-full="..."><img ...></button> en .gallery; la sección se muestra sola. -->
+    <section class="fama section is-empty" id="fama" data-section="fama" aria-labelledby="fama-title">
+      <div class="wrap">
+        <h2 class="display h2" id="fama-title" data-split>Salón de la fama</h2>
+        <p class="lead">Atletas de Fitness Studio en competencias nacionales e internacionales.</p>
+        <ul class="gallery" data-gallery>
+          <!-- Ejemplo:
+          <li><button type="button" class="gallery__item" data-full="assets/img/fotos/competencia-1.webp" aria-label="Ampliar foto: [descripción]">
+            <img src="assets/img/fotos/competencia-1-thumb.webp" alt="[descripción]" width="600" height="600" loading="lazy">
+          </button></li> -->
+        </ul>
+      </div>
+      <dialog class="lightbox" data-lightbox aria-label="Foto ampliada">
+        <figure data-lightbox-fig></figure>
+        <button class="lightbox__close" type="button" aria-label="Cerrar foto" data-lightbox-close>
+          <svg class="i" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#close"/></svg>
+        </button>
+      </dialog>
+    </section>
+
+    <!-- ============ HISTORIA (tono serio) ============ -->
+    <section class="historia section section--alt" id="historia" data-section="historia" aria-labelledby="historia-title">
+      <div class="wrap historia__grid">
+        <div class="historia__years" aria-hidden="true">
+          <span class="display">2016</span>
+          <span class="historia__line"><span data-line></span></span>
+          <span class="display">2026</span>
+        </div>
+        <div class="historia__text prose">
+          <h2 class="display h2" id="historia-title" data-split>10 años subiendo de nivel</h2>
+          <div data-stagger>
+            <p>Hace 10 años nació Fitness Studio (2016), impulsado por un sueño: crear un espacio donde el entrenamiento fuera el comienzo de algo mucho más grande que una transformación física.</p>
+            <p>Desde entonces, hemos sido testigos de cientos de historias: personas que llegaron buscando un cambio y terminaron encontrando confianza, disciplina, amistades y una nueva forma de creer en sí mismas.</p>
+            <p>Hemos crecido, evolucionado y nos hemos reinventado, pero nunca hemos perdido nuestra esencia: entender que detrás de cada persona hay una historia y detrás de cada objetivo, un sueño por cumplir.</p>
+            <p>Hoy seguimos enfocados en el entrenamiento integral y el fitness híbrido, combinando fuerza, resistencia y rendimiento, desafiando constantemente nuestros propios límites.</p>
+            <p>Nos enorgullece saber que hemos sido parte de familias que se han formado, amistades que han nacido y vidas que han encontrado en este lugar una razón para ser mejores.</p>
+            <p>Porque Fitness Studio nunca ha sido solamente un lugar para entrenar; ha sido un lugar para encontrarse, superarse y crecer juntos.</p>
+          </div>
+        </div>
+      </div>
+      <figure class="photo-slot wrap" data-pendiente="foto del espacio">
+        <!-- [PENDIENTE: foto del espacio] <img src="assets/img/fotos/espacio.webp" alt="..." width="1600" height="700" loading="lazy"> -->
+        <figcaption class="label">[PENDIENTE: foto del espacio]</figcaption>
+      </figure>
+      <blockquote class="big-quote wrap">
+        <p data-words>Diez años después, nuestro mayor logro no está en lo que hemos construido como gimnasio, sino en todas las vidas que hemos tenido el privilegio de transformar.</p>
+      </blockquote>
+    </section>
+
+    <!-- ============ COACH ============ -->
+    <section class="coach section" id="coach" data-section="coach" aria-labelledby="coach-title">
+      <div class="wrap">
+        <h2 class="display h2" id="coach-title" data-split>Tu coach</h2>
+
+        <div class="coach__select">
+          <div class="coach__card">
+            <p class="coach__name display">Jhon Anderson Sánchez Firacative</p>
+            <dl class="stats-list">
+              <div><dt class="label">Formación</dt><dd>Profesional en Cultura Física y Deporte</dd></div>
+              <div><dt class="label">Experiencia</dt><dd><span data-count="17">17</span> años</dd></div>
+              <div><dt class="label">Especialidad</dt><dd>Entrenamiento híbrido y metodología Hyrox</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="coach__philo prose">
+          <blockquote class="quote">
+            <p data-words>“El verdadero éxito no está en cuánto peso levantas, sino en cuánto creces como persona durante el camino.”</p>
+          </blockquote>
+          <div class="coach__philo-text" data-stagger>
+            <p>Creo profundamente que el entrenamiento tiene el poder de transformar vidas. Mi propósito no es solamente formar cuerpos fuertes, sino personas con carácter, disciplina, confianza y determinación.</p>
+            <p>Me apasiona acompañar a cada persona en su proceso, ayudarla a descubrir su potencial y demostrarle que sus límites muchas veces están más lejos de lo que imagina. Creo en el esfuerzo, en la constancia y en la capacidad de levantarse después de cada caída.</p>
+            <p>Porque para mí, el verdadero éxito no está en cuánto peso levantas, sino en cuánto creces como persona durante el camino. Mi mayor satisfacción es ver cómo alguien que un día llegó buscando un cambio físico termina descubriendo una fuerza que transforma su vida entera.</p>
+          </div>
+        </div>
+
+        <h3 class="display h3--xl" id="logros-title">Formación y certificaciones</h3>
+        <ol class="badges" aria-labelledby="logros-title" data-badges>
+          <li class="badge nes-container is-dark"><svg class="i badge__icon" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#star"/></svg><div><p class="badge__t">Certificación Drill Hybrid System</p><p class="badge__d">Programación y metodología para Hyrox, cálculo de pace y zonas, performance gap y planificación.</p><p class="badge__o">Drill Program (Rubén Baquero, Master Trainer)</p></div><span class="badge__y label">[PENDIENTE: año]</span></li>
+          <li class="badge nes-container is-dark"><svg class="i badge__icon" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#star"/></svg><div><p class="badge__t">Seminario de profundización</p><p class="badge__d">Pedagogía de la cultura física, entrenamiento deportivo, psicología del deporte, administración y gestión deportiva y fisiología del ejercicio.</p><p class="badge__o">Universidad Incca de Colombia</p></div><span class="badge__y label">[PENDIENTE: año]</span></li>
+          <li class="badge nes-container is-dark"><svg class="i badge__icon" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#star"/></svg><div><p class="badge__t">Seminario pérdida de grasa, estrategias nutricionales y hormonales</p><p class="badge__o">Group Fit (Medellín)</p></div><span class="badge__y label">[PENDIENTE: año]</span></li>
+          <li class="badge nes-container is-dark"><svg class="i badge__icon" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#star"/></svg><div><p class="badge__t">Workshop de entrenamiento intermitente aeróbico de alta intensidad (HIIT)</p><p class="badge__o">Motion Sports, José López Chicharro</p></div><span class="badge__y label">[PENDIENTE: año]</span></li>
+          <li class="badge nes-container is-dark"><svg class="i badge__icon" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#star"/></svg><div><p class="badge__t">Certificado Internacional en Entrenamiento Funcional, nivel coach</p><p class="badge__o">Group Fit, Functional Training High Performance</p></div><span class="badge__y label">2019</span></li>
+          <li class="badge nes-container is-dark"><svg class="i badge__icon" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#star"/></svg><div><p class="badge__t">Certificación Internacional en Rehabilitación Funcional</p><p class="badge__d">Pie, tobillo, rodilla, cadera, hombro y columna.</p><p class="badge__o">FT Rehabilitación Sport-Fitness (Richard Crosa)</p></div><span class="badge__y label">2019</span></li>
+          <li class="badge nes-container is-dark" data-extra><svg class="i badge__icon" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#star"/></svg><div><p class="badge__t">Certificación FTHP Aceleración Metabólica, niveles 1 a 4</p><p class="badge__o">FTHP Institute, Argentina</p></div><span class="badge__y label">2019</span></li>
+          <li class="badge nes-container is-dark" data-extra><svg class="i badge__icon" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#star"/></svg><div><p class="badge__t">Certificado de Entrenador Personal</p><p class="badge__d">Funcional, fuerza y musculación, HIIT, suspensión, militar, Body Martial, balance y movilidad, entrenamiento grupal.</p><p class="badge__o">ECEP Escuela Colombiana de Entrenadores Personales</p></div><span class="badge__y label">2019</span></li>
+          <li class="badge nes-container is-dark" data-extra><svg class="i badge__icon" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#star"/></svg><div><p class="badge__t">Simposio de hipertrofia, fuerza, salud y fitness</p><p class="badge__o">MD Training</p></div><span class="badge__y label">2018</span></li>
+          <li class="badge nes-container is-dark" data-extra><svg class="i badge__icon" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#star"/></svg><div><p class="badge__t">Hipertrofia, fuerza y uso de suplementos</p><p class="badge__o">MD Training (Club de Tenis El Campín)</p></div><span class="badge__y label">[PENDIENTE: año]</span></li>
+          <li class="badge nes-container is-dark" data-extra><svg class="i badge__icon" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#star"/></svg><div><p class="badge__t">Seminario de rehabilitación y readaptación funcional de lesiones deportivas de rodilla</p><p class="badge__o">ASCES, Asociación Colombiana de Ejercicio y Salud (MD Training)</p></div><span class="badge__y label">[PENDIENTE: año]</span></li>
+          <li class="badge nes-container is-dark" data-extra><svg class="i badge__icon" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#trophy"/></svg><div><p class="badge__t">Profesional en Cultura Física y Deporte</p><p class="badge__o">Universidad Incca de Colombia</p></div><span class="badge__y label">2014</span></li>
+        </ol>
+        <button class="nes-btn btn btn--ghost badges__more" type="button" aria-expanded="false" data-badges-toggle>
+          <span data-label>Ver todas las certificaciones</span>
+          <svg class="i" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#chevron"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ CLASE DE CORTESÍA ============ -->
+    <section class="cortesia section section--clear" id="cortesia" data-section="cortesia" aria-labelledby="cortesia-title">
+      <div class="wrap">
+        <div class="panel nes-container is-dark cortesia__grid">
+          <div>
+            <h2 class="display h2" id="cortesia-title" data-split>Tu primera clase es gratis</h2>
+            <dl class="cortesia__facts">
+              <div><dt class="label">Precio</dt><dd>Gratis</dd></div>
+              <div><dt class="label">Duración</dt><dd>60 minutos</dd></div>
+              <div><dt class="label">Cómo agendar</dt><dd>Por WhatsApp, normalmente con un día de anticipación.</dd></div>
+            </dl>
+            <p class="warn"><strong>Importante:</strong> si no asistes, no hay posibilidad de reagendar la clase de cortesía.</p>
+          </div>
+          <div>
+            <h3 class="h3">Qué llevar</h3>
+            <ul class="inventory" data-stagger>
+              <li><svg class="i i--lg" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#shirt"/></svg><span>Ropa deportiva</span></li>
+              <li><svg class="i i--lg" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#bottle"/></svg><span>Hidratación</span></li>
+              <li><svg class="i i--lg" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#towel"/></svg><span>Toalla</span></li>
+              <li><svg class="i i--lg" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#bolt"/></svg><span>Todas las ganas y actitud</span></li>
+            </ul>
+          </div>
+          <a class="nes-btn is-warning btn btn--lg btn--wide" data-wa="cortesia" href="#ubicacion">
+            <svg class="i" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#whatsapp"/></svg>
+            Agendar por WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ UBICACIÓN ============ -->
+    <section class="ubicacion section section--alt" id="ubicacion" data-section="ubicacion" aria-labelledby="ubicacion-title">
+      <div class="wrap ubicacion__grid">
+        <div class="ubicacion__info">
+          <h2 class="display h2" id="ubicacion-title" data-split>Dónde entrenamos</h2>
+          <p class="addr"><svg class="i" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#pin"/></svg><span>Cra. 110 # 18B-19<br>Fontibón (Belén), Bogotá</span></p>
+          <a class="nes-btn is-warning btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Cra.+110+%2318B-19+Fontib%C3%B3n+Bogot%C3%A1+Colombia" target="_blank" rel="noopener">
+            <svg class="i" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#route"/></svg> Cómo llegar
+          </a>
+
+          <h3 class="h3">Horarios de clases</h3>
+          <p class="muted">Lunes a viernes</p>
+          <div class="hours">
+            <div><p class="label hours__t">Mañana</p><ul class="hours__list"><li>5:00</li><li>6:00</li><li>7:00</li><li>8:00</li></ul><p class="hours__suf">a. m.</p></div>
+            <div><p class="label hours__t">Tarde</p><ul class="hours__list"><li>4:00</li><li>5:00</li><li>6:00</li><li>7:00</li></ul><p class="hours__suf">p. m.</p></div>
+          </div>
+
+          <h3 class="h3">Parqueadero</h3>
+          <p class="park"><svg class="i" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#car"/></svg><span>No hay parqueadero propio. Carros y motos se parquean al frente del estudio.</span></p>
+          <p class="park"><svg class="i" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#bike"/></svg><span>Las bicis pueden entrar al estudio.</span></p>
+
+          <a class="link-arrow" href="https://instagram.com/fitness.studio_" target="_blank" rel="noopener">
+            <svg class="i" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#camera"/></svg> @fitness.studio_
+          </a>
+        </div>
+        <div class="map">
+          <iframe title="Mapa: Fitness Studio, Cra. 110 # 18B-19, Fontibón, Bogotá"
+            src="https://www.google.com/maps?q=Cra.+110+%2318B-19,+Fontib%C3%B3n,+Bogot%C3%A1,+Colombia&amp;hl=es&amp;output=embed"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade" width="600" height="600"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIOS ============ -->
+    <!-- [PENDIENTE: el cliente no envió testimonios] Para activar: quitar el atributo hidden y llenar los <li>. -->
+    <section class="testimonios section" id="testimonios" aria-labelledby="testimonios-title" hidden>
+      <div class="wrap">
+        <h2 class="display h2" id="testimonios-title">Lo que dicen nuestros atletas</h2>
+        <ul class="testis">
+          <li class="testi">
+            <blockquote><p>“[Testimonio]”</p></blockquote>
+            <p class="testi__who"><strong>[Nombre]</strong> · <span class="label">[Plan / tiempo entrenando]</span></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ CIERRE ============ -->
+    <section class="closing-sec section--clear" id="continuar" data-section="continuar" aria-labelledby="continue-title">
+      <div class="wrap closing-sec__in">
+        <h2 class="closing-sec__t display" id="continue-title" data-split>¿Listo para subir de nivel?</h2>
+        <p class="closing-sec__sub">Escríbenos y agenda tu primera clase. Es gratis.</p>
+        <a class="nes-btn is-warning btn btn--lg" data-wa="flotante" href="#ubicacion">
+          <svg class="i" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#whatsapp"/></svg>
+          Escríbenos por WhatsApp
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="wrap footer__grid">
+      <img class="footer__logo" src="assets/img/logo-hueso.svg" alt="Fitness Studio" width="1600" height="833" loading="lazy">
+      <div>
+        <p class="label footer__t">Dirección</p>
+        <p>Cra. 110 # 18B-19<br>Fontibón (Belén), Bogotá</p>
+      </div>
+      <div>
+        <p class="label footer__t">Horarios</p>
+        <p>Lunes a viernes<br>5:00 a 8:00 a. m.<br>4:00 a 7:00 p. m.</p>
+      </div>
+      <div>
+        <p class="label footer__t">Contacto</p>
+        <p><a data-wa="flotante" href="tel:+573112717480">WhatsApp 311 271 7480</a><br>
+        <a href="https://instagram.com/fitness.studio_" target="_blank" rel="noopener">Instagram @fitness.studio_</a></p>
+      </div>
+    </div>
+    <div class="wrap footer__legal">
+      <p>© 2026 Fitness Studio</p>
+      <p>Hecho con amor por <a href="https://el-libro-juancode-python-desde-0.pages.dev/web/" target="_blank" rel="noopener">JuanCode</a></p>
+    </div>
+  </footer>
+
+  <!-- ============ COACH EN LA ESQUINA: explica cada sección ============ -->
+  <aside class="cguide" aria-label="El coach te explica la página" data-cguide>
+    <button class="cguide__fig" type="button" aria-label="Ocultar la explicación del coach" data-cguide-toggle>
+      <canvas width="64" height="124" aria-hidden="true" data-cguide-canvas></canvas>
+    </button>
+    <div class="nes-balloon from-left cguide__balloon" data-cguide-balloon>
+      <p data-cguide-text></p>
+      <button type="button" class="nes-btn is-warning btn btn--sm cguide__ask" aria-haspopup="dialog" aria-expanded="false" aria-controls="bot" data-bot-open>Pregúntame</button>
+      <button type="button" class="cguide__x" aria-label="Ocultar explicación" data-cguide-hide>
+        <svg class="i" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#close"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ============ CHAT DEL COACH (preguntas frecuentes, sin IA) ============ -->
+  <div class="bot" id="bot" role="dialog" aria-modal="true" aria-labelledby="bot-title" hidden>
+    <div class="bot__in">
+      <header class="bot__head">
+        <span class="bot__avatar" aria-hidden="true"><canvas width="64" height="124" data-bot-avatar></canvas></span>
+        <p class="bot__title" id="bot-title">Coach</p>
+        <button class="bot__close" type="button" aria-label="Cerrar el chat del coach" data-bot-close>
+          <svg class="i" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#close"/></svg>
+        </button>
+      </header>
+      <div class="bot__body">
+        <p class="bot__msg" data-bot-msg aria-hidden="true"></p>
+        <p class="sr-only" aria-live="polite" data-bot-live></p>
+        <div class="bot__opts" data-bot-opts></div>
+      </div>
+      <form class="bot__search" data-bot-form>
+        <label class="sr-only" for="bot-q">Escribe tu pregunta</label>
+        <input class="nes-input is-dark" id="bot-q" name="q" type="text" placeholder="Escribe: horario, precio…" autocomplete="off">
+        <button class="nes-btn is-warning btn btn--sm" type="submit">Buscar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ WHATSAPP FLOTANTE ============ -->
+  <div class="float">
+    <a class="wa-float" data-wa="flotante" href="#ubicacion" aria-label="Escribir por WhatsApp a Fitness Studio">
+      <svg class="i" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#whatsapp"/></svg>
+    </a>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/class-steps.js"></script>
+  <script type="module" src="js/coach-guide.js"></script>
+  <script type="module" src="js/bot.js"></script>
+</body>
+</html>
