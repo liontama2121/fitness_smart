@@ -113,7 +113,8 @@ let repLoop = null;
 const coachEl = document.querySelector('[data-coach]');
 const coachBalloon = document.querySelector('[data-coach-balloon]');
 const CORNER = 50;     // esquina izquierda (coordenadas del lienzo del entrenador)
-const NEAR = 168;      // junto al atleta, a su izquierda en pantalla
+// junto al atleta; en teléfono un poco más cerca para que el coach no se salga de la pantalla
+const NEAR = window.matchMedia('(max-width: 767px)').matches ? 150 : 168;
 const coach = coachEl ? createPixelCoach(coachEl, { cx: reduceMotion ? CORNER : 250, pose: reduceMotion ? 'cross' : 'stand' }) : null;
 let coachBusy = false;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
