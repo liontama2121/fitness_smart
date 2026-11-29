@@ -58,7 +58,14 @@ export function createPixelAthlete(canvas, { pose = 'stand', disc = 55, gender: 
 
   /* ---------- Rasterizado al búfer de materiales ---------- */
   const at = (x, y) => (x < 0 || y < 0 || x >= W || y >= H ? 0 : buf[y * W + x]);
-  const put = (x, y, id) => { if (x >= 0 && y >= 0 && x < W && y < H) buf[y * W + x] = id; };
+  // Caja ocupada por la figura: el sombreado solo recorre esa zona (mucho menos trabajo por cuadro)
+  let bx0 = W, bx1 = -1, by0 = H, by1 = -1;
+  const put = (x, y, id) => {
+    if (x >= 0 && y >= 0 && x < W && y < H) {
+      buf[y * W + x] = id;
+      if (x < bx0) bx0 = x; if (x > bx1) bx1 = x; if (y < by0) by0 = y; if (y > by1) by1 = y;
+    }
+  };
   // Cápsula ahusada de (x0,y0,r0) a (x1,y1,r1); coordenadas con x relativa al centro
   const capsule = (x0, y0, r0, x1, y1, r1, id) => {
     x0 += CX; x1 += CX;
@@ -109,6 +116,7 @@ export function createPixelAthlete(canvas, { pose = 'stand', disc = 55, gender: 
 
   const buildBody = (s, g) => {
     buf.fill(0);
+    bx0 = W; bx1 = -1; by0 = H; by1 = -1;
     // Piernas: muslo con cuádriceps, pantorrilla, media y tenis
     for (const sx of [-1, 1]) {
       const F = gender === 'f';
@@ -186,8 +194,10 @@ export function createPixelAthlete(canvas, { pose = 'stand', disc = 55, gender: 
   const shade = () => {
     const d = img.data;
     d.fill(0);
-    for (let y = 0; y < H; y++) {
-      for (let x = 0; x < W; x++) {
+    const ya = Math.max(0, by0 - 1), yb = Math.min(H - 1, by1 + 1);
+    const xa = Math.max(0, bx0 - 1), xb = Math.min(W - 1, bx1 + 1);
+    for (let y = ya; y <= yb; y++) {
+      for (let x = xa; x <= xb; x++) {
         const m = buf[y * W + x];
         const o = (y * W + x) * 4;
         if (m) {
@@ -287,7 +297,15 @@ export function createPixelAthlete(canvas, { pose = 'stand', disc = 55, gender: 
     }
   };
 
+  // El pixel art no necesita 60 fps: se dibuja como máximo cada 40 ms y siempre el último estado.
+  let lastDraw = 0;
+  let pendingDraw = null;
   function render() {
+    const now = performance.now();
+    if (now - lastDraw >= 40) { lastDraw = now; draw(); return; }
+    if (!pendingDraw) pendingDraw = setTimeout(() => { pendingDraw = null; lastDraw = performance.now(); draw(); }, 40 - (now - lastDraw));
+  }
+  function draw() {
     const s = state;
     ctx.clearRect(0, 0, W, H);
     drawDisc(s.disc);

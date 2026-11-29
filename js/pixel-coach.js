@@ -54,7 +54,13 @@ export function createPixelCoach(canvas, { cx = 240, pose = 'stand', width = 212
   const state = { ...COACH_POSES[pose], cx, alpha: 1 };
 
   const at = (x, y) => (x < 0 || y < 0 || x >= CW || y >= H ? 0 : buf[y * CW + x]);
-  const put = (x, y, id) => { if (x >= 0 && y >= 0 && x < CW && y < H) buf[y * CW + x] = id; };
+  let bx0 = CW, bx1 = -1, by0 = H, by1 = -1;
+  const put = (x, y, id) => {
+    if (x >= 0 && y >= 0 && x < CW && y < H) {
+      buf[y * CW + x] = id;
+      if (x < bx0) bx0 = x; if (x > bx1) bx1 = x; if (y < by0) by0 = y; if (y > by1) by1 = y;
+    }
+  };
   let CX = cx;
   const capsule = (x0, y0, r0, x1, y1, r1, id) => {
     x0 += CX; x1 += CX;
@@ -86,6 +92,7 @@ export function createPixelCoach(canvas, { cx = 240, pose = 'stand', width = 212
 
   const build = (s) => {
     buf.fill(0);
+    bx0 = CW; bx1 = -1; by0 = H; by1 = -1;
     const b = s.bob;
     const hipY = 78 + b, shY = 51 + b, headY = 42 + b, ankleY = GROUND - 4;
     // piernas con pantalón (levantan al caminar)
@@ -128,7 +135,9 @@ export function createPixelCoach(canvas, { cx = 240, pose = 'stand', width = 212
   const shade = () => {
     const d = img.data;
     d.fill(0);
-    for (let y = 0; y < H; y++) for (let x = 0; x < CW; x++) {
+    const ya = Math.max(0, by0 - 1), yb = Math.min(H - 1, by1 + 1);
+    const xa = Math.max(0, bx0 - 1), xb = Math.min(CW - 1, bx1 + 1);
+    for (let y = ya; y <= yb; y++) for (let x = xa; x <= xb; x++) {
       const m = buf[y * CW + x], o = (y * CW + x) * 4;
       if (m) {
         const up = at(x, y - 1), left = at(x - 1, y), down = at(x, y + 1), right = at(x + 1, y);
@@ -187,7 +196,14 @@ export function createPixelCoach(canvas, { cx = 240, pose = 'stand', width = 212
     ctx.fillStyle = '#212129'; ctx.fillRect(Math.round(CX + 7), sy + 7, 1, 1);
   };
 
+  let lastDraw = 0;
+  let pendingDraw = null;
   function render() {
+    const now = performance.now();
+    if (now - lastDraw >= 40) { lastDraw = now; draw(); return; }
+    if (!pendingDraw) pendingDraw = setTimeout(() => { pendingDraw = null; lastDraw = performance.now(); draw(); }, 40 - (now - lastDraw));
+  }
+  function draw() {
     const s = state;
     CX = Math.round(s.cx);
     ctx.clearRect(0, 0, CW, H);

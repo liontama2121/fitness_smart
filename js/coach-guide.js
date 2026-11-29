@@ -55,16 +55,25 @@ if (mobile) {
         <button type="button" class="nes-btn is-warning btn btn--sm cnote__ask" aria-haspopup="dialog" aria-controls="bot" data-bot-open>Pregúntame</button>
       </div>`;
     title.insertAdjacentElement('afterend', note);
-    const C = createPixelCoach(note.querySelector('canvas'), { cx: 32, width: 64, pose: 'stand' });
-    if (reduce) { C.set(step.pose, { cx: 32 }); return; }
-    const loops = makeLoops(C);
+    let C = null;
+    let loops = null;
     let loop = null;
-    new IntersectionObserver(([e]) => {
+    // El sprite se crea solo cuando la sección está por aparecer (menos trabajo al cargar)
+    const lazy = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      lazy.disconnect();
+      C = createPixelCoach(note.querySelector('canvas'), { cx: 32, width: 64, pose: 'stand' });
+      if (reduce) { C.set(step.pose, { cx: 32 }); return; }
+      loops = makeLoops(C);
+      watch.observe(note);
+    }, { rootMargin: '300px 0px' });
+    lazy.observe(note);
+    const watch = new IntersectionObserver(([e]) => {
       if (e.isIntersecting) {
         C.pose(step.pose, 260).then(() => { if (step.loop && !loop) loop = loops[step.loop](); });
         animate(note.querySelector('.cnote__text'), { scale: [0.8, 1], opacity: [0, 1], duration: 360, ease: steps(5) });
       } else if (loop) { loop.pause(); loop = null; C.set('stand', { cx: 32 }); }
-    }, { threshold: 0.6 }).observe(note);
+    }, { threshold: 0.6 });
   });
 }
 

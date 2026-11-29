@@ -30,7 +30,12 @@ const root = document.documentElement;
 
 /* ---------- Fondo vivo: gimnasio pixel ---------- */
 const gymCanvas = document.querySelector('[data-gym]');
-if (gymCanvas) startGymScene(gymCanvas);
+if (gymCanvas) {
+  // Se inicia cuando el navegador queda libre, para no frenar la carga de la primera pantalla
+  const startGym = () => startGymScene(gymCanvas);
+  if ('requestIdleCallback' in window) requestIdleCallback(startGym, { timeout: 1500 });
+  else setTimeout(startGym, 300);
+}
 
 /* ---------- Menú móvil ---------- */
 const nav = document.getElementById('nav');
