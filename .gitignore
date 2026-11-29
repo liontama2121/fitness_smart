@@ -2,3 +2,4 @@ node_modules/
 .impeccable/config.local.json
 tools/_*
 .vscode/
+capturas/

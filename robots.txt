@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# [PENDIENTE: dominio] reemplazar PENDIENTE-DOMINIO
-Sitemap: https://PENDIENTE-DOMINIO/sitemap.xml
+# [PENDIENTE: dominio definitivo] agregar aquí la línea Sitemap: https://DOMINIO/sitemap.xml

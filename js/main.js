@@ -185,7 +185,7 @@ if (root.classList.contains('intro') && !reduceMotion && athlete) {
     .add(q('logo'), { opacity: { from: 0, to: 1 }, translateY: { from: 24, to: 0 }, duration: 800 }, 150)
     .add(title, { opacity: { from: 0, to: 1 }, duration: 1 }, 450)
     .add(words, { translateY: { from: '110%', to: '0%' }, duration: 700, delay: stagger(110), ease: steps(5) }, 450)
-    .add([q('sub'), q('ctas')], { opacity: { from: 0, to: 1 }, translateY: { from: 18, to: 0 }, duration: 900, delay: stagger(110) }, 800)
+    .add([q('ctas')], { opacity: { from: 0, to: 1 }, translateY: { from: 18, to: 0 }, duration: 900, delay: stagger(110) }, 800)
     .add(q('stats'), { opacity: { from: 0, to: 1 }, duration: 1 }, 1000)
     .add(q('stats').children, { opacity: { from: 0, to: 1 }, translateY: { from: 22, to: 0 }, duration: 900, delay: stagger(100) }, 1000)
     .call(() => heroCounters.forEach((el) => countUp(el, +el.dataset.count)), 1050);
@@ -386,9 +386,7 @@ if (!reduceMotion) {
     if (el.closest('.stats')) return;
     onEnter(el, () => countUp(el, +el.dataset.count), 0.6);
   });
-  document.querySelectorAll('[data-price]').forEach((el) => {
-    onEnter(el, () => countUp(el, +el.dataset.price, { duration: 1800, format: cop }), 0.6);
-  });
+  // Los precios se muestran siempre con su valor final (sin contador).
 
   // Barras de progreso (se observa la pista: el relleno en scaleX(0) no tiene área)
   const bars = [...document.querySelectorAll('progress[data-xp]')];

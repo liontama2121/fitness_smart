@@ -1176,3 +1176,72 @@ body { font-size: 1.25rem; line-height: 1.5; }
 @media (max-width: 359px) {
   .lift-wrap { width: 70vw; }
 }
+
+/* =========================================================
+   LEGIBILIDAD Y PENDIENTES (revisión 2026-11-29)
+   ========================================================= */
+@font-face {
+  font-family: "Manrope";
+  src: url("../assets/fonts/manrope-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+/* Párrafos en sans legible; Press Start 2P queda para títulos, etiquetas, botones, números y HUD */
+:root { --f-text: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif; }
+html, body { font-family: var(--f-text); }
+body {
+  font-size: 1.125rem; line-height: 1.6;
+  font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0;   /* evita el glifo roto de "fi" */
+}
+/* Mínimo 17 px y altura de línea 1.6 en los textos de lectura */
+.badge__d, .badge__o, .clase__d, .stat-panel__note, .chips li, .inventory li, .hours__suf,
+.cguide__balloon, .bot__opt, .footer p, .park, .checklist p, .warn, .single p, .plan__inc, .plan__freq, .fact__l, .stats__l {
+  font-size: max(1.0625rem, 1em); line-height: 1.6;
+}
+.bot__msg, .hero__sub, .lead, .prose p, .bento__cell p, .stage p { line-height: 1.6; }
+.big-quote p, .quote p, .closing { font-family: var(--f-text); font-weight: 800; letter-spacing: -.01em; }
+@media (max-width: 359px), (orientation: landscape) and (max-height: 520px) {
+  .hero__sub { font-size: 1.0625rem; line-height: 1.6; }
+}
+/* Etiquetas pequeñas del HUD siguen en pixel */
+.stats__l { font-size: .9375rem; line-height: 1.35; }
+
+/* 5. Subtítulo del hero sobre placa oscura (contraste ≥ 4.5:1 sobre cualquier zona del fondo) */
+.hero__sub {
+  display: block; width: fit-content; max-width: 42ch;
+  color: #ece7dc; background: rgb(11 11 12 / .82);
+  padding: .55rem .8rem; margin-left: -.8rem;
+  box-shadow: 4px 4px 0 rgb(0 0 0 / .35);
+}
+@media (max-width: 767px) { .hero__sub { margin-left: 0; } }
+
+/* 4. Bloques sin material del cliente: ocultos hasta tenerlo */
+.is-pendiente { display: none !important; }
+
+/* ---------- Teléfono: el coach explica dentro de cada sección ---------- */
+.cnote { display: none; }
+@media (max-width: 767px) {
+  .cguide { display: none !important; }
+  .cnote { display: flex; align-items: flex-end; gap: .2rem; margin: 0 0 1.75rem; }
+  .cnote__coach { flex: none; width: 54px; height: 105px; max-width: none; image-rendering: pixelated; }
+  .cnote__text {
+    flex: 1; margin: 0 0 2.6rem .35rem; padding: .7rem .85rem .8rem;
+    font-family: var(--f-text); font-size: 1.0625rem; line-height: 1.6; color: var(--negro);
+    transform-origin: 0% 100%;
+  }
+  .cnote__ask { margin-top: .6rem; font-size: .55rem; padding: .5rem .7rem; }
+  .closing-sec .cnote { max-width: 420px; margin-inline: auto; text-align: left; }
+  /* espacio al final para que el WhatsApp flotante nunca tape lo último */
+  .footer { padding-bottom: 6.5rem; }
+}
+
+/* ---------- Revisión Impeccable: contraste y tamaño mínimo de texto pixel (11 px) ---------- */
+.clase__n { background: #9a9aa6; }
+a.btn:hover, .nes-btn:hover, .nes-btn.btn--ghost:hover { color: var(--negro); }
+.label, .nav__score, .deck__score-l, .who, .arcade__label, .cguide__ask, .cnote__ask,
+.lift__balloon, .coach__balloon, .clase__balloon, .nes-container.is-dark.with-title > .title,
+.btn--sm, .link-arrow { font-size: max(.6875rem, 11px); }
+.btn, .btn--lg { font-size: max(.6875rem, 11px); }
+@media (min-width: 1024px) { .nav__menu ul a { font-size: .6875rem; } }
+.arcade__label { letter-spacing: 0; }
+a.btn:hover, a.btn:focus, .nes-btn:hover, .nes-btn:focus, a.nes-btn:hover { color: var(--negro) !important; text-decoration: none; }

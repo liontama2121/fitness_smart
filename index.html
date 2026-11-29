@@ -8,15 +8,13 @@
   <meta name="theme-color" content="#0B0B0C">
   <meta name="color-scheme" content="dark">
 
-  <!-- [PENDIENTE: dominio] reemplazar PENDIENTE-DOMINIO en esta cabecera, robots.txt y sitemap.xml -->
-  <link rel="canonical" href="https://PENDIENTE-DOMINIO/">
+  <!-- [PENDIENTE: dominio definitivo] cuando exista, agregar <link rel="canonical"> y og:url -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_CO">
   <meta property="og:site_name" content="Fitness Studio">
   <meta property="og:title" content="Fitness Studio | Sube de nivel">
   <meta property="og:description" content="Entrenamiento híbrido semipersonalizado en Fontibón, Bogotá. Tu primera clase es gratis.">
-  <meta property="og:url" content="https://PENDIENTE-DOMINIO/">
-  <meta property="og:image" content="https://PENDIENTE-DOMINIO/assets/img/og-image.jpg">
+  <meta property="og:image" content="https://fitness-smart.pages.dev/assets/img/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +23,7 @@
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 
   <link rel="preload" href="assets/fonts/press-start-2p-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/pixelify-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/vendor/nes-core.min.css">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="modulepreload" href="js/vendor/anime.esm.min.js">
@@ -50,8 +48,7 @@
     "description": "Estudio de entrenamiento híbrido semipersonalizado: fuerza, resistencia, running, preparación para competencias y Hyrox.",
     "foundingDate": "2016",
     "telephone": "+57 311 271 7480",
-    "image": "https://PENDIENTE-DOMINIO/assets/img/og-image.jpg",
-    "url": "https://PENDIENTE-DOMINIO/",
+    "image": "https://fitness-smart.pages.dev/assets/img/og-image.jpg",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Cra. 110 # 18B-19, Belén",
@@ -107,7 +104,7 @@
           <img class="hero__logo" data-intro="logo" src="assets/img/logo-hueso.svg" alt="Fitness Studio" width="1600" height="833" fetchpriority="high">
           <p class="hero__coin" aria-hidden="true">INSERT COIN</p>
           <h1 class="hero__title display" id="hero-title" data-intro="title">Sube de nivel.</h1>
-          <p class="hero__sub" data-intro="sub">Entrenamiento híbrido semipersonalizado en Fontibón: fuerza, resistencia y running, con acompañamiento profesional desde 2016.</p>
+          <p class="hero__sub">Entrenamiento híbrido semipersonalizado en Fontibón: fuerza, resistencia y running, con acompañamiento profesional desde 2016.</p>
           <div class="hero__ctas" data-intro="ctas">
             <a class="nes-btn is-warning btn btn--lg" data-wa="cortesia" href="#cortesia">
               Agenda tu clase gratis
@@ -366,7 +363,7 @@
           </div>
         </div>
       </div>
-      <figure class="photo-slot wrap" data-pendiente="foto del espacio">
+      <figure class="photo-slot wrap is-pendiente" data-pendiente="foto del espacio">
         <!-- [PENDIENTE: foto del espacio] <img src="assets/img/fotos/espacio.webp" alt="..." width="1600" height="700" loading="lazy"> -->
         <figcaption class="label">[PENDIENTE: foto del espacio]</figcaption>
       </figure>
@@ -404,17 +401,17 @@
 
         <h3 class="display h3--xl" id="logros-title">Formación y certificaciones</h3>
         <ol class="badges" aria-labelledby="logros-title" data-badges>
-          <li class="badge nes-container is-dark"><svg class="i badge__icon" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#star"/></svg><div><p class="badge__t">Certificación Drill Hybrid System</p><p class="badge__d">Programación y metodología para Hyrox, cálculo de pace y zonas, performance gap y planificación.</p><p class="badge__o">Drill Program (Rubén Baquero, Master Trainer)</p></div><span class="badge__y label">[PENDIENTE: año]</span></li>
-          <li class="badge nes-container is-dark"><svg class="i badge__icon" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#star"/></svg><div><p class="badge__t">Seminario de profundización</p><p class="badge__d">Pedagogía de la cultura física, entrenamiento deportivo, psicología del deporte, administración y gestión deportiva y fisiología del ejercicio.</p><p class="badge__o">Universidad Incca de Colombia</p></div><span class="badge__y label">[PENDIENTE: año]</span></li>
-          <li class="badge nes-container is-dark"><svg class="i badge__icon" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#star"/></svg><div><p class="badge__t">Seminario pérdida de grasa, estrategias nutricionales y hormonales</p><p class="badge__o">Group Fit (Medellín)</p></div><span class="badge__y label">[PENDIENTE: año]</span></li>
-          <li class="badge nes-container is-dark"><svg class="i badge__icon" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#star"/></svg><div><p class="badge__t">Workshop de entrenamiento intermitente aeróbico de alta intensidad (HIIT)</p><p class="badge__o">Motion Sports, José López Chicharro</p></div><span class="badge__y label">[PENDIENTE: año]</span></li>
+          <li class="badge nes-container is-dark"><svg class="i badge__icon" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#star"/></svg><div><p class="badge__t">Certificación Drill Hybrid System</p><p class="badge__d">Programación y metodología para Hyrox, cálculo de pace y zonas, performance gap y planificación.</p><p class="badge__o">Drill Program (Rubén Baquero, Master Trainer)</p></div><span class="badge__y label is-pendiente">[PENDIENTE: año]</span></li>
+          <li class="badge nes-container is-dark"><svg class="i badge__icon" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#star"/></svg><div><p class="badge__t">Seminario de profundización</p><p class="badge__d">Pedagogía de la cultura física, entrenamiento deportivo, psicología del deporte, administración y gestión deportiva y fisiología del ejercicio.</p><p class="badge__o">Universidad Incca de Colombia</p></div><span class="badge__y label is-pendiente">[PENDIENTE: año]</span></li>
+          <li class="badge nes-container is-dark"><svg class="i badge__icon" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#star"/></svg><div><p class="badge__t">Seminario pérdida de grasa, estrategias nutricionales y hormonales</p><p class="badge__o">Group Fit (Medellín)</p></div><span class="badge__y label is-pendiente">[PENDIENTE: año]</span></li>
+          <li class="badge nes-container is-dark"><svg class="i badge__icon" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#star"/></svg><div><p class="badge__t">Workshop de entrenamiento intermitente aeróbico de alta intensidad (HIIT)</p><p class="badge__o">Motion Sports, José López Chicharro</p></div><span class="badge__y label is-pendiente">[PENDIENTE: año]</span></li>
           <li class="badge nes-container is-dark"><svg class="i badge__icon" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#star"/></svg><div><p class="badge__t">Certificado Internacional en Entrenamiento Funcional, nivel coach</p><p class="badge__o">Group Fit, Functional Training High Performance</p></div><span class="badge__y label">2019</span></li>
           <li class="badge nes-container is-dark"><svg class="i badge__icon" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#star"/></svg><div><p class="badge__t">Certificación Internacional en Rehabilitación Funcional</p><p class="badge__d">Pie, tobillo, rodilla, cadera, hombro y columna.</p><p class="badge__o">FT Rehabilitación Sport-Fitness (Richard Crosa)</p></div><span class="badge__y label">2019</span></li>
           <li class="badge nes-container is-dark" data-extra><svg class="i badge__icon" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#star"/></svg><div><p class="badge__t">Certificación FTHP Aceleración Metabólica, niveles 1 a 4</p><p class="badge__o">FTHP Institute, Argentina</p></div><span class="badge__y label">2019</span></li>
           <li class="badge nes-container is-dark" data-extra><svg class="i badge__icon" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#star"/></svg><div><p class="badge__t">Certificado de Entrenador Personal</p><p class="badge__d">Funcional, fuerza y musculación, HIIT, suspensión, militar, Body Martial, balance y movilidad, entrenamiento grupal.</p><p class="badge__o">ECEP Escuela Colombiana de Entrenadores Personales</p></div><span class="badge__y label">2019</span></li>
           <li class="badge nes-container is-dark" data-extra><svg class="i badge__icon" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#star"/></svg><div><p class="badge__t">Simposio de hipertrofia, fuerza, salud y fitness</p><p class="badge__o">MD Training</p></div><span class="badge__y label">2018</span></li>
-          <li class="badge nes-container is-dark" data-extra><svg class="i badge__icon" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#star"/></svg><div><p class="badge__t">Hipertrofia, fuerza y uso de suplementos</p><p class="badge__o">MD Training (Club de Tenis El Campín)</p></div><span class="badge__y label">[PENDIENTE: año]</span></li>
-          <li class="badge nes-container is-dark" data-extra><svg class="i badge__icon" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#star"/></svg><div><p class="badge__t">Seminario de rehabilitación y readaptación funcional de lesiones deportivas de rodilla</p><p class="badge__o">ASCES, Asociación Colombiana de Ejercicio y Salud (MD Training)</p></div><span class="badge__y label">[PENDIENTE: año]</span></li>
+          <li class="badge nes-container is-dark" data-extra><svg class="i badge__icon" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#star"/></svg><div><p class="badge__t">Hipertrofia, fuerza y uso de suplementos</p><p class="badge__o">MD Training (Club de Tenis El Campín)</p></div><span class="badge__y label is-pendiente">[PENDIENTE: año]</span></li>
+          <li class="badge nes-container is-dark" data-extra><svg class="i badge__icon" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#star"/></svg><div><p class="badge__t">Seminario de rehabilitación y readaptación funcional de lesiones deportivas de rodilla</p><p class="badge__o">ASCES, Asociación Colombiana de Ejercicio y Salud (MD Training)</p></div><span class="badge__y label is-pendiente">[PENDIENTE: año]</span></li>
           <li class="badge nes-container is-dark" data-extra><svg class="i badge__icon" aria-hidden="true"><use href="assets/icons/pixel-icons.svg#trophy"/></svg><div><p class="badge__t">Profesional en Cultura Física y Deporte</p><p class="badge__o">Universidad Incca de Colombia</p></div><span class="badge__y label">2014</span></li>
         </ol>
         <button class="nes-btn btn btn--ghost badges__more" type="button" aria-expanded="false" data-badges-toggle>

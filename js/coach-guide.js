@@ -5,8 +5,71 @@ import { createPixelCoach, COACH_POSES } from './pixel-coach.js';
 
 const guide = document.querySelector('[data-cguide]');
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// En teléfono el coach no flota: explica dentro de cada sección para no tapar botones ni texto.
+const mobile = window.matchMedia('(max-width: 767px)').matches;
 
-if (guide) {
+// Solo información del cliente. pose = pose final; loop = movimiento que repite.
+const STEPS = {
+  planes: { pose: 'pointR', text: 'Elige cuántos días quieres entrenar: de 2 a 5 por semana. Y tu primera clase es gratis.' },
+  entrenamiento: { pose: 'clapOpen', loop: 'clap', text: 'Así es cada clase: 60 a 90 minutos, en grupos de máximo 14 personas, y yo te acompaño todo el tiempo.' },
+  progreso: { pose: 'thumb', text: 'Medimos tu punto de partida con bioimpedancia y ves tu avance en la app Elevva.' },
+  hibrido: { pose: 'pointR', text: 'Fuerza, resistencia y running en un solo programa. También preparamos para Hyrox.' },
+  fama: { pose: 'thumb', text: 'Nuestros atletas compiten a nivel nacional y han clasificado a mundiales.' },
+  historia: { pose: 'cross', loop: 'breathe', text: 'Desde 2016 acompañamos a cientos de personas. Esta es nuestra historia.' },
+  coach: { pose: 'thumb', text: '17 años de experiencia y certificado en metodología Hyrox. Mira mi formación.' },
+  cortesia: { pose: 'clapOpen', loop: 'clap', text: 'Tu primera clase es gratis y dura 60 minutos. Agéndala por WhatsApp con un día de anticipación.' },
+  ubicacion: { pose: 'pointR', text: 'Estamos en Fontibón (Belén). Clases de lunes a viernes, en la mañana y en la tarde.' },
+  continuar: { pose: 'thumb', loop: 'jump', text: '¿Listo? Escríbenos y empieza a subir de nivel.' },
+};
+
+
+const makeLoops = (C) => ({
+  clap: () => createTimeline({ loop: true, defaults: { onUpdate: C.render } })
+    .add(C.state, { ...COACH_POSES.clapOpen, duration: 170 })
+    .add(C.state, { ...COACH_POSES.clapShut, duration: 140 })
+    .add(C.state, { ...COACH_POSES.clapOpen, duration: 170 })
+    .add(C.state, { ...COACH_POSES.clapShut, duration: 140 })
+    .add(C.state, { bob: 0, duration: 900 }),
+  breathe: () => createTimeline({ loop: true, defaults: { onUpdate: C.render, ease: 'inOutSine' } })
+    .add(C.state, { bob: -1, duration: 900 })
+    .add(C.state, { bob: 0, duration: 900 }),
+  jump: () => createTimeline({ loop: true, defaults: { onUpdate: C.render } })
+    .add(C.state, { bob: -6, ll: 0.5, rl: 0.5, duration: 220, ease: 'outQuad' })
+    .add(C.state, { bob: 0, ll: 0, rl: 0, duration: 220, ease: 'inQuad' })
+    .add(C.state, { bob: 0, duration: 700 }),
+});
+
+/* ---------- Teléfono: nota del coach dentro de cada sección ---------- */
+if (mobile) {
+  if (guide) guide.remove();
+  document.querySelectorAll('main section[data-section]').forEach((sec) => {
+    const step = STEPS[sec.dataset.section];
+    const title = sec.querySelector('h2');
+    if (!step || !title) return;
+    const note = document.createElement('aside');
+    note.className = 'cnote';
+    note.setAttribute('aria-label', 'El coach explica esta sección');
+    note.innerHTML = `<canvas class="cnote__coach" width="64" height="124" aria-hidden="true"></canvas>
+      <div class="nes-balloon from-left cnote__text">
+        <p>${step.text}</p>
+        <button type="button" class="nes-btn is-warning btn btn--sm cnote__ask" aria-haspopup="dialog" aria-controls="bot" data-bot-open>Pregúntame</button>
+      </div>`;
+    title.insertAdjacentElement('afterend', note);
+    const C = createPixelCoach(note.querySelector('canvas'), { cx: 32, width: 64, pose: 'stand' });
+    if (reduce) { C.set(step.pose, { cx: 32 }); return; }
+    const loops = makeLoops(C);
+    let loop = null;
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        C.pose(step.pose, 260).then(() => { if (step.loop && !loop) loop = loops[step.loop](); });
+        animate(note.querySelector('.cnote__text'), { scale: [0.8, 1], opacity: [0, 1], duration: 360, ease: steps(5) });
+      } else if (loop) { loop.pause(); loop = null; C.set('stand', { cx: 32 }); }
+    }, { threshold: 0.6 }).observe(note);
+  });
+}
+
+/* ---------- Computador: el coach baja a la esquina y explica al recorrer ---------- */
+if (guide && !mobile) {
   const C = createPixelCoach(guide.querySelector('[data-cguide-canvas]'), { cx: -24, width: 64 });
   const balloon = guide.querySelector('[data-cguide-balloon]');
   const textEl = guide.querySelector('[data-cguide-text]');
@@ -14,35 +77,7 @@ if (guide) {
   const hideBtn = guide.querySelector('[data-cguide-hide]');
   const SPOT = 32;   // centro del coach dentro de su lienzo de 64 px
 
-  // Solo información del cliente. pose = pose final; loop = movimiento que repite.
-  const STEPS = {
-    planes: { pose: 'pointR', text: 'Elige cuántos días quieres entrenar: de 2 a 5 por semana. Y tu primera clase es gratis.' },
-    entrenamiento: { pose: 'clapOpen', loop: 'clap', text: 'Así es cada clase: 60 a 90 minutos, en grupos de máximo 14 personas, y yo te acompaño todo el tiempo.' },
-    progreso: { pose: 'thumb', text: 'Medimos tu punto de partida con bioimpedancia y ves tu avance en la app Elevva.' },
-    hibrido: { pose: 'pointR', text: 'Fuerza, resistencia y running en un solo programa. También preparamos para Hyrox.' },
-    fama: { pose: 'thumb', text: 'Nuestros atletas compiten a nivel nacional y han clasificado a mundiales.' },
-    historia: { pose: 'cross', loop: 'breathe', text: 'Desde 2016 acompañamos a cientos de personas. Esta es nuestra historia.' },
-    coach: { pose: 'thumb', text: '17 años de experiencia y certificado en metodología Hyrox. Mira mi formación.' },
-    cortesia: { pose: 'clapOpen', loop: 'clap', text: 'Tu primera clase es gratis y dura 60 minutos. Agéndala por WhatsApp con un día de anticipación.' },
-    ubicacion: { pose: 'pointR', text: 'Estamos en Fontibón (Belén). Clases de lunes a viernes, en la mañana y en la tarde.' },
-    continuar: { pose: 'thumb', loop: 'jump', text: '¿Listo? Escríbenos y empieza a subir de nivel.' },
-  };
-
-  const LOOPS = {
-    clap: () => createTimeline({ loop: true, defaults: { onUpdate: C.render } })
-      .add(C.state, { ...COACH_POSES.clapOpen, duration: 170 })
-      .add(C.state, { ...COACH_POSES.clapShut, duration: 140 })
-      .add(C.state, { ...COACH_POSES.clapOpen, duration: 170 })
-      .add(C.state, { ...COACH_POSES.clapShut, duration: 140 })
-      .add(C.state, { bob: 0, duration: 900 }),
-    breathe: () => createTimeline({ loop: true, defaults: { onUpdate: C.render, ease: 'inOutSine' } })
-      .add(C.state, { bob: -1, duration: 900 })
-      .add(C.state, { bob: 0, duration: 900 }),
-    jump: () => createTimeline({ loop: true, defaults: { onUpdate: C.render } })
-      .add(C.state, { bob: -6, ll: 0.5, rl: 0.5, duration: 220, ease: 'outQuad' })
-      .add(C.state, { bob: 0, ll: 0, rl: 0, duration: 220, ease: 'inQuad' })
-      .add(C.state, { bob: 0, duration: 700 }),
-  };
+  const LOOPS = makeLoops(C);
 
   let loop = null;
   let typer = null;

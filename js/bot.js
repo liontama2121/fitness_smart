@@ -6,6 +6,7 @@ import { createPixelCoach, COACH_POSES } from './pixel-coach.js';
 
 const panel = document.getElementById('bot');
 const openBtn = document.querySelector('[data-bot-open]');
+const openers = () => [...document.querySelectorAll('[data-bot-open]')];
 const closeBtn = panel.querySelector('[data-bot-close]');
 const msgEl = panel.querySelector('[data-bot-msg]');
 const liveEl = panel.querySelector('[data-bot-live]');
@@ -120,7 +121,7 @@ const focusables = () => [...panel.querySelectorAll('button:not([disabled]), a[h
 const open = () => {
   lastFocus = document.activeElement;
   panel.hidden = false;
-  openBtn.setAttribute('aria-expanded', 'true');
+  openers().forEach((o) => o.setAttribute('aria-expanded', 'true'));
   document.dispatchEvent(new CustomEvent('coach:chat', { detail: true }));
   if (window.matchMedia('(max-width: 479px)').matches) document.body.style.overflow = 'hidden';
   menu();
@@ -128,13 +129,13 @@ const open = () => {
 const close = () => {
   if (typing) { typing.pause(); typing = null; }
   panel.hidden = true;
-  openBtn.setAttribute('aria-expanded', 'false');
+  openers().forEach((o) => o.setAttribute('aria-expanded', 'false'));
   document.dispatchEvent(new CustomEvent('coach:chat', { detail: false }));
   document.body.style.overflow = '';
   (lastFocus || openBtn).focus();
 };
 
-openBtn.addEventListener('click', () => (panel.hidden ? open() : close()));
+document.addEventListener('click', (e) => { if (e.target.closest('[data-bot-open]')) (panel.hidden ? open() : close()); });
 closeBtn.addEventListener('click', close);
 panel.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') { e.preventDefault(); close(); return; }
